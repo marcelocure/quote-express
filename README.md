@@ -1,6 +1,6 @@
 # Quote Express
 
-A modern Express.js application built with TypeScript for managing quotes.
+A modern Express.js application built with TypeScript for managing quotes and quote items with PostgreSQL database.
 
 ## Features
 
@@ -10,7 +10,10 @@ A modern Express.js application built with TypeScript for managing quotes.
 - 🛠️ Strict TypeScript configuration
 - 🏥 Health check endpoint
 - 🐘 PostgreSQL database with Drizzle ORM
-- 📊 Full CRUD API for quotes
+- 📊 Full CRUD API for quotes and quote items
+- ✅ Zod validation schemas
+- 🕐 Luxon date handling with timezone support
+- 🐛 VS Code debugging configuration
 
 ## Getting Started
 
@@ -30,10 +33,10 @@ npm install
 2. Set up PostgreSQL database:
 ```bash
 # Create database
-createdb quote_express
+createdb quote
 
 # Or using psql
-psql -c "CREATE DATABASE quote_express;"
+psql -c "CREATE DATABASE quote;"
 ```
 
 3. Configure environment variables:
@@ -42,7 +45,7 @@ psql -c "CREATE DATABASE quote_express;"
 cp .env.example .env
 
 # Edit .env with your database credentials
-DATABASE_URL=postgresql://username:password@localhost:5432/quote_express
+DATABASE_URL
 ```
 
 4. Run database migrations:
@@ -88,26 +91,20 @@ To debug:
 
 ## API Endpoints
 
-- `GET /` - Welcome message and API information
-- `GET /health` - Health check endpoint
+### Quotes
 - `GET /quotes` - Get all quotes
 - `GET /quotes/:id` - Get quote by ID
-- `POST /quotes` - Create new quote
+- `POST /quotes` - Create new quote with items
 - `PUT /quotes/:id` - Update quote
 - `DELETE /quotes/:id` - Delete quote
 
-## Project Structure
+### Quote Items
+- `GET /quotes/:id/items` - Get all items for a specific quote
 
-```
-quote-express/
-├── src/
-│   └── index.ts          # Main application entry point
-├── dist/                 # Compiled JavaScript output
-├── package.json          # Project dependencies and scripts
-├── tsconfig.json         # TypeScript configuration
-├── nodemon.json          # Nodemon configuration
-└── README.md            # This file
-```
+### System
+- `GET /` - Welcome message and API information
+- `GET /health` - Health check endpoint
+
 
 ## Scripts
 
